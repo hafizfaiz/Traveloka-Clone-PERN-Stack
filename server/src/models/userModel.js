@@ -1,14 +1,15 @@
 import pool from "../config/database.js";
 
-export const findUserByIdInDB = async (id) => {
-    try {
-        const query = "SELECT * FROM users WHERE id = $1";
-        const result = await pool.query(query, [id]);
-        return result.rows[0];
-    } catch (error) {
-        res.status(500).json({
-        message: "Internal server error",
-        throw: error
-    });
-    }
+export const findAll = async () => {
+    const result = await pool.query("SELECT * FROM users");
+    return result.rows;
 };
+
+export const createUser = async (name, email, password,phone) => {
+    const result = await pool.query(
+        "INSERT INTO users (name,email,password,phone) VALUES ($1, $2, $3, $4) RETURNING *",[name, email, password,phone]
+    )
+    return result.rows[0];
+};
+
+export default pool;
