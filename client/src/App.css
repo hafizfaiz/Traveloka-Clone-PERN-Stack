@@ -1,14 +1,23 @@
+@import "tailwindcss";
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
 .sidebar {
     height: 100%;
     position: fixed;
     top: 0;
     left: 0;
-    background: #111;
+    background: rgba(255,255,255,1.00);
     overflow-x: hidden;
     transition: width 0.4s ease;
     padding-top: 60px;
     z-index: 1000;
     box-sizing: border-box;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
+    border-right: 1px solid #e5e7eb;
 }
 
 .sidebar.open {
@@ -24,7 +33,6 @@
     top: 10px;
     right: 12px;
     font-size: 28px;
-    color: white;
     background: transparent;
     border: none;
     cursor: pointer;
@@ -33,28 +41,31 @@
 .sidebar a {
     padding: 10px 20px;
     display: block;
-    color: #aaa;
     text-decoration: none;
     white-space: nowrap;
-}
-
-.sidebar a:hover {
-    color: white;
 }
 
 .sidebar.closed .sidebar-content {
     display: none;
 }
 
-#main {
-    padding: 20px;
-    transition: margin-left 0.4s ease;
-}
+.header-banner {
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    margin-top: 0;
+    padding: 0;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    background-image: url("https://img.cnt.traveloka.com/tvlk/image/imageResource/2026/09/29/1790678467237-7bbd104054bf052f7665dc4e9767443a.jpeg?tr=q-75");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 
-#main.main-open {
-    margin-left: 250px;
+    border-radius: 0;
+    box-sizing: border-box;
 }
-
-#main.main-closed {
-    margin-left: 60px;
+.card-ticket {
+    background: radial-gradient(8px at right center, rgba(0, 0, 0, 0) 97%, rgb(255, 255, 255)) right center / 51% 100% no-repeat, radial-gradient(8px at left center, rgba(0, 0, 0, 0) 97%, rgb(255, 255, 255)) left center / 51% 100% no-repeat rgba(3, 18, 26, 0.07);
 }

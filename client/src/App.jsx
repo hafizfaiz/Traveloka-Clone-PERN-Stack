@@ -4,8 +4,8 @@ import {
     Navigate,
     Route,
     Routes,
+    Link
 } from "react-router-dom";
-
 import "./App.css";
 import Home from "./pages/Home.jsx";
 import User from "./pages/Users.jsx";
@@ -19,7 +19,10 @@ function App() {
 
     return (
         <BrowserRouter>
-            <div className={`sidebar ${isOpen ? "open" : "closed"}`} id="mySidebar">
+            <div
+                className={`sidebar ${isOpen ? "open" : "closed"}`}
+                id="mySidebar"
+            >
                 <button
                     type="button"
                     className="iconNav"
@@ -27,11 +30,15 @@ function App() {
                 >
                     {isOpen ? "×" : "☰"}
                 </button>
+
                 <div className="sidebar-content">
-                    <a href="/Home">Hotel</a>
-                    <a href="#">Pesawat</a>
-                    <a href="#">Pesanan</a>
-                    <a href="/users">Pengguna</a>
+                    <Link to="/" onClick={() => setIsOpen(false)}>
+                        Beranda
+                    </Link>
+
+                    <Link to="/users" onClick={() => setIsOpen(false)}>
+                        Pengguna
+                    </Link>
                 </div>
             </div>
 
@@ -39,11 +46,14 @@ function App() {
                 id="main"
                 className={isOpen ? "main-open" : "main-closed"}
             >
-            <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/users" element={<User />} />
-            <Route path="*" element={<Navigate to="/" replace />}/>
-            </Routes>
+                <Routes>
+                    <Route path="/" element={<Home />} />
+                    <Route path="/users" element={<User />} />
+                    <Route
+                        path="*"
+                        element={<Navigate to="/" replace />}
+                    />
+                </Routes>
             </div>
         </BrowserRouter>
     );
