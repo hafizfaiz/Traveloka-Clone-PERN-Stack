@@ -66,6 +66,15 @@ body {
     border-radius: 0;
     box-sizing: border-box;
 }
-.card-ticket {
-    background: radial-gradient(8px at right center, rgba(0, 0, 0, 0) 97%, rgb(255, 255, 255)) right center / 51% 100% no-repeat, radial-gradient(8px at left center, rgba(0, 0, 0, 0) 97%, rgb(255, 255, 255)) left center / 51% 100% no-repeat rgba(3, 18, 26, 0.07);
+
+.ticket-card {
+    min-height: 140px;
+    background: white;
+    border-radius: 8px;
+
+    mask:
+        radial-gradient(circle 8px at left center, transparent 98%, black 100%) left,
+        radial-gradient(circle 8px at right center, transparent 98%, black 100%) right;
+    mask-size: 51% 100%;
+    mask-repeat: no-repeat;
 }
