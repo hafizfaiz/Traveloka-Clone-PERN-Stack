@@ -1,16 +1,11 @@
 @import "tailwindcss";
 
-body {
-    margin: 0;
-    padding: 0;
-}
-
 .sidebar {
     height: 100%;
     position: fixed;
     top: 0;
     left: 0;
-    background: rgba(255,255,255,1.00);
+    background: rgba(255, 255, 255, 1);
     overflow-x: hidden;
     transition: width 0.4s ease;
     padding-top: 60px;
@@ -49,6 +44,11 @@ body {
     display: none;
 }
 
+
+/* =========================
+   HEADER BANNER
+========================= */
+
 .header-banner {
     width: 100vw;
     height: 100vh;
@@ -62,19 +62,279 @@ body {
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-
     border-radius: 0;
     box-sizing: border-box;
 }
 
-.ticket-card {
-    min-height: 140px;
+
+/* =========================
+   SEARCH CARD
+========================= */
+
+.search-card {
+    width: 100%;
+    padding: 12px;
     background: white;
-    border-radius: 8px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.12);
+}
+
+
+/* =========================
+   SEARCH FIELDS
+========================= */
+
+.search-fields {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    align-items: flex-end;
+}
+
+/* Setiap input memiliki lebar seimbang */
+.search-fields > div {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Input */
+.search-input {
+    width: 100%;
+    height: 40px;
+    min-width: 0;
+    padding: 8px 12px;
+
+    border: 1px solid #d1d5db;
+    background: #fff;
+
+    color: #374151;
+    font-size: 14px;
+
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+/* Input pertama */
+.search-fields > div:first-child .search-input {
+    border-radius: 8px 0 0 8px;
+}
+
+/* Input kedua dan ketiga menempel */
+.search-fields > div:nth-child(2) .search-input,
+.search-fields > div:nth-child(3) .search-input {
+    border-left: 0;
+}
+
+/* Focus */
+.search-input:focus {
+    border-color: #3b82f6;
+    box-shadow: inset 0 0 0 1px #3b82f6;
+    position: relative;
+    z-index: 1;
+}
+
+
+/* =========================
+   SEARCH BUTTON
+========================= */
+
+.search-button {
+    width: 48px;
+    height: 40px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background-color: #3b82f6;
+
+    border: none;
+    border-radius: 0 8px 8px 0;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease,
+                transform 0.1s ease;
+}
+
+.search-button:hover {
+    background-color: #2563eb;
+}
+
+.search-button:active {
+    transform: scale(0.97);
+}
+
+.search-button:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+.search-button svg {
+    width: 20px;
+    height: 20px;
+    pointer-events: none;
+}
+
+
+/* =========================
+   TICKET CARD
+========================= */
+
+.ticket-card {
+    min-width: 0;
+    min-height: 120px;
+
+    background-color: white;
+    border-radius: 12px;
+
+    padding: 20px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
     mask:
-        radial-gradient(circle 8px at left center, transparent 98%, black 100%) left,
-        radial-gradient(circle 8px at right center, transparent 98%, black 100%) right;
+        radial-gradient(
+            circle 8px at left center,
+            transparent 98%,
+            black 100%
+        ) left,
+        radial-gradient(
+            circle 8px at right center,
+            transparent 98%,
+            black 100%
+        ) right;
+
     mask-size: 51% 100%;
     mask-repeat: no-repeat;
+}
+
+.ticket-card h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1f2937;
+}
+
+.ticket-card p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+
+/* =========================
+   TICKET DECORATION
+========================= */
+
+.card-ticket {
+    height: 8px;
+    background-color: #dbeafe;
+    border-radius: 4px;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+    width: 100%;
+    padding: 24px;
+}
+
+
+/* =========================
+   RESPONSIVE TABLET
+========================= */
+
+@media (max-width: 1024px) {
+
+    .search-card {
+        padding: 12px;
+    }
+
+    .search-fields {
+        width: 100%;
+    }
+
+    .ticket-card {
+        padding: 16px;
+    }
+
+}
+
+
+/* =========================
+   RESPONSIVE MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .header-banner {
+        min-height: 100vh;
+        height: auto;
+        padding-bottom: 32px;
+
+        background-position: center;
+    }
+
+    .search-card {
+        grid-column: span 3;
+    }
+
+    .search-fields {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .search-fields > div {
+        width: 100%;
+        flex: auto;
+    }
+
+    .search-fields > div:first-child .search-input,
+    .search-fields > div:nth-child(2) .search-input,
+    .search-fields > div:nth-child(3) .search-input {
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+    }
+
+    .search-button {
+        border-radius: 8px;
+    }
+
+    .ticket-card {
+        grid-column: span 3;
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .main-content {
+        padding: 16px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 480px) {
+
+    .search-card {
+        padding: 10px;
+    }
+
+    .search-fields {
+        gap: 12px;
+    }
+
+    .ticket-card {
+        padding: 14px;
+    }
+
 }
