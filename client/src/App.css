@@ -1,52 +1,151 @@
 @import "tailwindcss";
 
+/* =========================
+   SIDEBAR
+========================= */
+
 .sidebar {
-    height: 100%;
+    height: 100vh;
     position: fixed;
     top: 0;
     left: 0;
-    background: rgba(255, 255, 255, 1);
+
+    background: #ffffff;
     overflow-x: hidden;
-    transition: width 0.4s ease;
+    overflow-y: auto;
+
+    transition: width 0.3s ease;
+
     padding-top: 60px;
     z-index: 1000;
+
     box-sizing: border-box;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.15);
     border-right: 1px solid #e5e7eb;
 }
 
+/* Sidebar terbuka */
 .sidebar.open {
-    width: 250px;
+    width: 200px;
 }
 
+/* Sidebar tertutup */
 .sidebar.closed {
     width: 60px;
 }
 
+/* =========================
+   TOGGLE BUTTON
+========================= */
+
 .sidebar .iconNav {
     position: absolute;
     top: 10px;
-    right: 12px;
+    left: 10px;
+
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
     font-size: 28px;
+
     background: transparent;
+    color: #374151;
+
     border: none;
+    border-radius: 8px;
+
     cursor: pointer;
 }
 
-.sidebar a {
-    padding: 10px 20px;
-    display: block;
+.sidebar .iconNav:hover {
+    background: #f3f4f6;
+}
+
+/* =========================
+   SIDEBAR CONTENT
+========================= */
+
+.sidebar-content {
+    padding: 8px;
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Link */
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 12px;
+
+    border-radius: 8px;
+
+    color: #374151;
     text-decoration: none;
+    white-space: nowrap;
+
+    box-sizing: border-box;
+
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.sidebar-link:hover {
+    background-color: #dbeafe;
+    color: #2563eb;
+}
+
+/* =========================
+   SIDEBAR ICON
+========================= */
+
+.sidebar-icon {
+    width: 24px;
+    height: 24px;
+
+    min-width: 24px;
+    flex-shrink: 0;
+
+    display: block;
+}
+
+/* =========================
+   SIDEBAR TEXT
+========================= */
+
+.sidebar-text {
+    font-size: 14px;
+    font-weight: 500;
     white-space: nowrap;
 }
 
-.sidebar.closed .sidebar-content {
+/* Closed: sembunyikan teks saja */
+.sidebar.closed .sidebar-text {
     display: none;
 }
 
+/* Closed: icon tetap tampil di tengah */
+.sidebar.closed .sidebar-link {
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+
 
 /* =========================
-   HEADER BANNER
+HEADER BANNER
 ========================= */
 
 .header-banner {
@@ -68,7 +167,7 @@
 
 
 /* =========================
-   SEARCH CARD
+    SEARCH CARD
 ========================= */
 
 .search-card {
@@ -81,7 +180,7 @@
 
 
 /* =========================
-   SEARCH FIELDS
+    SEARCH FIELDS
 ========================= */
 
 .search-fields {
@@ -236,17 +335,34 @@
 
 
 /* =========================
-   MAIN CONTENT
+    MAIN CONTENT
 ========================= */
 
 .main-content {
     width: 100%;
     padding: 24px;
 }
+/* =========================
+    CARD CONTENT
+========================= */
 
+.card1 {
+    background-image: url("https://images.squarespace-cdn.com/content/v1/5d09463a7ff6500001c3c9ba/1610053487249-DHPSQFT20X5VZ9QHT5G8/RA_Pianemoisland_indtravel.jpg");
+    background-size: cover;
+    height: 50vh;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.card2 {
+    background-image: url("https://deih43ym53wif.cloudfront.net/shutterstock_463299110_destination_Main_1531818723725_a7679f1375.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
 
 /* =========================
-   RESPONSIVE TABLET
+    RESPONSIVE TABLET
 ========================= */
 
 @media (max-width: 1024px) {
